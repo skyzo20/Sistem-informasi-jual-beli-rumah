@@ -1,0 +1,6 @@
+/database/*.sqlite
+/database/*.sqlite-*
+/vendor/
+/.phpunit.cache/
+__pycache__/
+*.py[cod]

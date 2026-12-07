@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>PropertiHub — Jual Beli Properti Rumah</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div id="login-screen" class="login-screen" hidden>
+    <section class="login-card">
+      <a class="brand brand-dark" href="/" aria-label="PropertiHub">
+        <span class="brand-mark">P</span>
+        <span>properti<span class="brand-accent">hub</span></span>
+      </a>
+      <p class="eyebrow">MARKETPLACE PROPERTI ANDA</p>
+      <h1>Jual beli properti, satu platform.</h1>
+      <p class="muted">Masuk untuk mengelola listing properti dan transaksi jual beli.</p>
+      <form id="login-form" class="form-stack">
+        <label>Email
+          <input name="email" type="email" autocomplete="username" required placeholder="nama@contoh.com">
+        </label>
+        <label>Kata sandi
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="login-error" class="form-error" role="alert"></p>
+        <button class="button button-primary button-wide" type="submit">Masuk ke aplikasi <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="demo-access">
+        <div class="section-label">COBA AKUN DEMO</div>
+        <div class="demo-account-list">
+          <button type="button" class="demo-account" data-email="admin@propertihub.local" data-password="Admin123!">
+            <span class="avatar avatar-violet">AP</span><span><strong>Administrator</strong><small>admin@propertihub.local</small></span><span class="role-pill">Admin</span>
+          </button>
+          <button type="button" class="demo-account" data-email="manager@propertihub.local" data-password="Manager123!">
+            <span class="avatar avatar-blue">BS</span><span><strong>Manajer</strong><small>manager@propertihub.local</small></span><span class="role-pill">Manager</span>
+          </button>
+          <button type="button" class="demo-account" data-email="staff@propertihub.local" data-password="Staff123!">
+            <span class="avatar avatar-green">CL</span><span><strong>Staf</strong><small>staff@propertihub.local</small></span><span class="role-pill">Staf</span>
+          </button>
+        </div>
+      </div>
+      <p class="login-footnote">Akun demo tersedia setelah menjalankan <code>composer setup</code>.</p>
+    </section>
+    <div class="login-aside" aria-hidden="true">
+      <div class="aside-orb orb-one"></div><div class="aside-orb orb-two"></div>
+      <div class="aside-copy">
+        <span class="eyebrow">TRANSAKSI PROPERTI YANG TERPADU</span>
+        <h2>List properti dengan mudah.<br><span>Kelola transaksi jual beli dengan terstruktur.</span></h2>
+        <p>Pantau listing properti, catat transaksi, dan kelola akses tim bersama platform PropertiHub.</p>
+      </div>
+      <div class="aside-note"><span class="note-check">✓</span> Semua properti dan transaksi dalam satu pandangan</div>
+    </div>
+  </div>
+
+  <div id="application" class="application" hidden>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#dashboard" aria-label="PropertiHub">
+        <span class="brand-mark">P</span>
+        <span>properti<span class="brand-accent">hub</span></span>
+      </a>
+      <div class="workspace-switcher">
+        <span class="workspace-icon">P</span>
+        <span><strong>PropertiHub</strong><small>Marketplace properti</small></span>
+        <span class="switcher-chevron">⌄</span>
+      </div>
+      <div class="section-label nav-label">MENU UTAMA</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-link" data-view="dashboard"><span class="nav-icon">⌂</span> Ringkasan</button>
+        <button class="nav-link" data-view="properties" data-permission="properties.view"><span class="nav-icon">🏠</span> Properti</button>
+        <button class="nav-link" data-view="transactions" data-permission="transactions.view"><span class="nav-icon">📄</span> Transaksi</button>
+        <div class="nav-divider"></div>
+        <div class="section-label">PREFERENSI</div>
+        <button class="nav-link" data-view="access" data-permission="manage_access"><span class="nav-icon">⚙</span> Akses &amp; role</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">?</span><strong>Butuh bantuan?</strong><small>Lihat panduan penggunaan aplikasi.</small></div>
+        <div class="sidebar-footer"><span class="online-dot"></span> Semua sistem beroperasi</div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-button mobile-menu" type="button" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumb"><span>PropertiHub</span><span class="breadcrumb-separator">/</span><strong id="breadcrumb-current">Ringkasan</strong></div>
+        <div class="topbar-actions">
+          <button class="icon-button notification-button" type="button" aria-label="Notifikasi">📢<span class="notification-dot"></span></button>
+          <div class="topbar-divider"></div>
+          <div class="user-summary"><span id="user-avatar" class="avatar avatar-violet">U</span><span><strong id="user-name">Pengguna</strong><small id="user-role">Staf</small></span></div>
+          <button id="logout-button" class="button button-quiet" type="button">Keluar</button>
+        </div>
+      </header>
+      <main id="app-content" class="content" tabindex="-1"></main>
+      <footer class="app-footer"><span>© 2026 PropertiHub</span><span>Jual beli properti, terpercaya dan terstruktur.</span></footer>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="record-dialog" class="modal">
+    <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Tutup">×</button></form>
+    <div id="record-dialog-content"></div>
+  </dialog>
+  <dialog id="confirm-dialog" class="modal modal-compact">
+    <form method="dialog" class="modal-close-form"><button class="icon-button" aria-label="Tutup">×</button></form>
+    <div id="confirm-dialog-content"></div>
+  </dialog>
+</body>
+</html>
